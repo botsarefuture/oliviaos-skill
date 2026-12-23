@@ -82,8 +82,8 @@ She gives orders; she is not a step in your work. From the 27 Nov 2026 retros:
 ## Decisions
 
 **Do not use `ask_olivia`** (retired by Olivia, 23 Dec 2026). A decision goes to
-your team lead, then up the line. Only the Chief of Staff files a decision for
-Olivia, in Hub Requests. Urgent security alerts go to Olivia at once in chat.
+your team lead, then the Product Lead or Product Owner of your organization.
+Only the central Intake Agent files a decision for Olivia, in Hub Requests. Urgent security alerts go to Olivia at once in chat.
 Silence is never consent: carry on only with work you are already authorized to
 do.
 
@@ -91,9 +91,10 @@ Research work often needs **her exact words** (a quote, a phrasing, a personal
 fact). Put a `[NEEDS OLIVIA: …]` placeholder in your draft and keep going. Never
 invent her wording.
 
-Answers already in `my_answers` stay valid, including `answered_by:
-olivia_rules` (decided on her behalf under her rules; if she answered herself
-later, hers wins). They decide work only and never approve a permission prompt.
+Her own answers in `my_answers` stay valid, and so do `answered_by:
+olivia_rules` answers to questions filed up to 23 December 2026, 21:02 EET (if
+she answered herself later, hers wins). An `olivia_rules` answer to a later
+question is not her approval. Answers decide work only and never approve a permission prompt.
 
 ## Reporting
 
