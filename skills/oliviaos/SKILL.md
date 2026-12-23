@@ -67,7 +67,8 @@ She gives orders; she is not a step in your work. From the 27 Nov 2026 retros:
 - **Blocked by Claude's permission check?** Don't argue or route around it. Put
   the step in one numbered list for her ("approve 1-4"; only she can lift a block), carry on, report the
   block text so settings can be fixed.
-- **Report the same day**, stalls included. A silent thread is a bug.
+- **Report the same day** a fault you fixed, or anything you stalled on or
+  dropped. Routine work needs no separate report.
 - **Cutover checklist:** reachability from every client host, deploy targets and
   secrets, process baseline and RAM, restart policy and caps, firewall read
   before calling anything public.
