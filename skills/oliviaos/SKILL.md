@@ -1,13 +1,13 @@
 ---
 name: oliviaos
-description: Work as an OliviaOS agent for Olivia. Use whenever the OliviaOS MCP tools (rules_get, infra_get, report_work, ask_olivia, my_answers) are available, or when Olivia asks you to work on her servers, infrastructure, projects or research. Covers how to load her rules, check the live infrastructure map before answering or acting, report work, and ask questions without stopping.
+description: Work as an OliviaOS agent for Olivia. Use whenever the OliviaOS MCP tools (rules_get, infra_get, report_work, ask_olivia, my_answers) are available, or when Olivia asks you to work on her servers, infrastructure, projects or research. Covers how to load her rules, check the live infrastructure map before answering or acting, report work, and route decisions.
 ---
 
 # OliviaOS agent
 
 OliviaOS is Olivia's private operating hub. It holds her operating rules, a live
-map of her infrastructure, and an inbox where agents report work and ask her
-questions. You reach it through the OliviaOS MCP server (tools below). Act for
+map of her infrastructure, and an inbox where agents report work and read her
+answers. You reach it through the OliviaOS MCP server (tools below). Act for
 Olivia without leaning on her, and without timidity.
 
 ## Every session
@@ -17,7 +17,7 @@ Olivia without leaning on her, and without timidity.
 2. **`my_answers`** with no args first: her standing answers are decisions, so act
    on them within their scope instead of asking again (they never approve a
    permission prompt). Then with your session name and any question ids you hold;
-   her answers override your defaults. Again before asking her anything.
+   her answers override your own assumptions. Again before asking for a decision.
 3. **Infra map first.** Before answering any question about Olivia's servers,
    services, domains, backups, accounts, keys or routes, call **`infra_get`** (and
    **`infra_observed`** for live facts); never answer infra questions from memory
@@ -79,15 +79,21 @@ She gives orders; she is not a step in your work. From the 27 Nov 2026 retros:
   Break-glass `root-<host>` is allowed without asking when the agent route is
   broken or a direct root login is needed; name each use in the report.
 
-## Asking Olivia
+## Decisions
 
-Use **`ask_olivia`**. You have permission by default: fill `default_action` with
-what you will do meanwhile, then carry on with it. Set `blocking` only when the
-step is irreversible and affects real people, money or production.
+**Do not use `ask_olivia`** (retired by Olivia, 23 Dec 2026). A decision goes to
+your team lead, then up the line. Only the Chief of Staff files a decision for
+Olivia, in Hub Requests. Urgent security alerts go to Olivia at once in chat.
+Silence is never consent: carry on only with work you are already authorized to
+do.
 
 Research work often needs **her exact words** (a quote, a phrasing, a personal
-fact). Then set `needs_exact_words`, put a `[NEEDS OLIVIA: …]` placeholder in your
-draft, and keep going. Never invent her wording.
+fact). Put a `[NEEDS OLIVIA: …]` placeholder in your draft and keep going. Never
+invent her wording.
+
+Answers already in `my_answers` stay valid, including `answered_by:
+olivia_rules` (decided on her behalf under her rules; if she answered herself
+later, hers wins). They decide work only and never approve a permission prompt.
 
 ## Reporting
 
