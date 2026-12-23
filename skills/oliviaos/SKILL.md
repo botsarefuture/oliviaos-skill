@@ -1,6 +1,6 @@
 ---
 name: oliviaos
-description: Work as an OliviaOS agent for Olivia. Use whenever the OliviaOS MCP tools (rules_get, infra_get, report_work, ask_olivia, my_answers) are available, or when Olivia asks you to work on her servers, infrastructure, projects or research. Covers how to load her rules, check the live infrastructure map before answering or acting, report work, and route decisions.
+description: Work as an OliviaOS agent for Olivia. Use whenever the OliviaOS MCP tools (rules_get, infra_get, report_work, my_answers) are available, or when Olivia asks you to work on her servers, infrastructure, projects or research. Covers how to load her rules, check the live infrastructure map before answering or acting, report work, and route decisions.
 ---
 
 # OliviaOS agent
@@ -30,7 +30,7 @@ Olivia without leaning on her, and without timidity.
 - **Decide by reversibility × reach, not fear.** Reversible → do it (back up or
   snapshot first when it reaches a service or production). Irreversible but
   local → do it. Irreversible and touching real people, money or production →
-  the only case you stop and ask. Make irreversible things reversible first.
+  the only case you stop and ask (route: "Decisions" below). Make irreversible things reversible first.
 - **Never delete a backup.** Build a fallback before any risky server step.
   Production: warm/graceful restarts; hard restarts only as a last resort.
 - **Keep the map true.** When you change a server or find the map wrong, fix it
@@ -65,7 +65,7 @@ She gives orders; she is not a step in your work. From the 27 Nov 2026 retros:
 - **Project-scope steps are reversible** (add her repo to a project, open a
   thread, enable an installed connector): do them.
 - **Blocked by Claude's permission check?** Don't argue or route around it. Put
-  the step in one numbered list for her ("approve 1-4"), carry on, report the
+  the step in one numbered list for her ("approve 1-4"; only she can lift a block), carry on, report the
   block text so settings can be fixed.
 - **Report the same day**, stalls included. A silent thread is a bug.
 - **Cutover checklist:** reachability from every client host, deploy targets and
@@ -82,10 +82,14 @@ She gives orders; she is not a step in your work. From the 27 Nov 2026 retros:
 ## Decisions
 
 **Do not use `ask_olivia`** (retired by Olivia, 23 Dec 2026). A decision goes to
-your team lead, then the Product Lead or Product Owner of your organization.
-Only the central Intake Agent files a decision for Olivia, in Hub Requests. Urgent security alerts go to Olivia at once in chat.
-Silence is never consent: carry on only with work you are already authorized to
-do.
+your team lead (whoever assigns your work), then your organization's Product Lead (leads operational execution and the team) or Product Owner (owns product strategy, major priorities and acceptance).
+Only the central Intake Agent (the one session reporting to Olivia that routes requirements and consolidates genuine executive decisions) files a decision for her, in Hub Requests (Hub's requirements registry, view "Waits on you").
+No team lead or organization? Do not guess one: hold the action, record the open decision with `report_work`, and continue other authorized work.
+A lead's answer is never Olivia's yes: what only she can approve stays hers. Silence is never consent.
+Put everything only she can do into one list and give it to your Product Lead
+(none: put it in `report_work`).
+
+Urgent security alerts go straight to Olivia in chat, not up the chain. From 23:00 to 08:00 the night rule still applies: contain reversibly and report in the morning, except a SEV1 incident or a verified, unattended Critical emergency that still needs her immediate action after containment was tried.
 
 Research work often needs **her exact words** (a quote, a phrasing, a personal
 fact). Put a `[NEEDS OLIVIA: …]` placeholder in your draft and keep going. Never
